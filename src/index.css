@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ws-dune: #32302F;
+  --ws-white: #FFFFFF;
+  --ws-graphite: #3D3B39;
+  --ws-fog: #8A8785;
+  --ws-cloud: #F7F5F2;
+  --ws-copper: #C8704A;
+  --ws-success: #2DB87B;
+  --ws-error: #E05D50;
+  --ws-cream: #FFF8ED;
+  --ws-sand: #E8E0D4;
+}
+
+@layer base {
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans bg-ws-dune text-ws-white;
+    font-feature-settings: 'tnum' on, 'lnum' on;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-ws-copper text-ws-white px-8 py-4 rounded-button font-semibold text-base transition-all duration-200 hover:scale-[1.02] hover:brightness-110 active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply bg-transparent border border-ws-sand text-ws-white px-8 py-4 rounded-button font-semibold text-base transition-all duration-200 hover:scale-[1.02] hover:bg-ws-graphite active:scale-[0.98];
+  }
+
+  .card {
+    @apply bg-ws-graphite rounded-card p-6 shadow-card transition-shadow duration-200;
+  }
+
+  .card-interactive {
+    @apply card hover:shadow-card-hover cursor-pointer;
+  }
+
+  .text-gradient-copper {
+    @apply bg-gradient-to-r from-ws-copper to-ws-sand bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
